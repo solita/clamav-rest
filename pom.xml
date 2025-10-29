@@ -1,86 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
-  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
   <modelVersion>4.0.0</modelVersion>
 
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>2.6.7</version>
+    <version>3.5.5</version>
+    <relativePath/>
   </parent>
 
   <groupId>fi.solita.clamav</groupId>
   <artifactId>clamav-rest</artifactId>
-  <version>1.0.2</version>  
-  <packaging>jar</packaging>
+  <version>1.1.0</version>
   <name>Simple ClamAV proxy</name>
-  <description>Simple REST proxy to put between a client and clamd server. </description>
-  <url>https://github.com/solita/clamav-rest</url>
-  <licenses>
-    <license>
-      <name>GNU LESSER GENERAL PUBLIC LICENSE, Version 2.1</name>
-      <url>http://www.gnu.org/licenses/lgpl.txt</url>
-    </license>
-  </licenses>
-  <developers>
-    <developer>
-      <name>Antti Virtanen</name>
-      <email>antti.virtanen@solita.fi</email>
-      <organization>Solita</organization>
-      <organizationUrl>https://www.solita.fi</organizationUrl>
-    </developer>
-  </developers>
+  <description>Simple REST proxy to put between a client and clamd server.</description>
 
   <properties>
+    <java.version>17</java.version>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <start-class>fi.solita.clamav.Application</start-class>
-    <java.version>1.8</java.version>
   </properties>
 
-  <scm>
-    <connection>scm:git:git://github.com/solita/clamav-rest.git</connection>
-    <developerConnection>scm:git:git@github.com:solita/clamav-rest.git</developerConnection>
-    <url>https://github.com/solita/clamav-rest</url>
-  </scm>
-
   <dependencies>
+    <!-- ClamAV client library -->
     <dependency>
       <groupId>fi.solita.clamav</groupId>
       <artifactId>clamav-client</artifactId>
       <version>1.0.1</version>
     </dependency>
-    <dependency>
-      <groupId>javax.xml.bind</groupId>
-      <artifactId>jaxb-api</artifactId>
-      <version>2.3.1</version>
-    </dependency>
 
-    <!-- tag::jetty[] -->
+    <!-- Spring Boot web starter (Tomcat embedded by default) -->
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-web</artifactId>
-      <exclusions>
-        <exclusion>
-          <groupId>org.springframework.boot</groupId>
-          <artifactId>spring-boot-starter-tomcat</artifactId>
-        </exclusion>
-      </exclusions>
     </dependency>
-    <dependency>
-      <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot-starter-jetty</artifactId>
-    </dependency>
-    <!-- end::jetty[] -->
 
+    <!-- Testing support with JUnit 5, MockMvc, Mockito -->
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-test</artifactId>
-      <scope>test</scope>
-    </dependency>
-    <dependency>
-      <groupId>org.junit.vintage</groupId>
-      <artifactId>junit-vintage-engine</artifactId>
       <scope>test</scope>
     </dependency>
   </dependencies>
@@ -88,16 +48,19 @@
   <build>
     <plugins>
       <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.11.0</version>
         <configuration>
-          <source>1.8</source>
-          <target>1.8</target>
+          <release>17</release>
         </configuration>
       </plugin>
+
       <plugin>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-maven-plugin</artifactId>
       </plugin>
     </plugins>
   </build>
+
 </project>
